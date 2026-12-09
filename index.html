@@ -409,5 +409,12 @@ s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefau
 const ro=new ResizeObserver(draw);ro.observe(s);
 }
 </script>
+<script>
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',e=>{
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  e.preventDefault();
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+a.href.slice(7),'_blank','noopener');
+}));
+</script>
 </body>
 </html>
