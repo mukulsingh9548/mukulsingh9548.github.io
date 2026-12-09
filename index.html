@@ -270,6 +270,17 @@ nav ul a{text-decoration:none;color:var(--mute);font-size:15px}nav ul a:hover{co
 .proj .res{color:var(--ink);font-weight:500}
 .proj .tags{margin-top:auto;padding-top:8px}
 @media(max-width:1000px){.proj{grid-template-columns:minmax(0,1fr)}}
+.flowfig{margin:4px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:12px 8px}
+.flowfig svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto;overflow:visible}
+.flowfig text{font:600 12px Inter,system-ui,sans-serif;fill:var(--ink)}
+.flowfig .sm{font-size:10px;font-weight:500;fill:var(--mute)}
+.flowfig .node{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.flowfig .ok{fill:color-mix(in srgb,#1aa35c 14%,var(--bg));stroke:#1aa35c}
+.flowfig .warn{fill:color-mix(in srgb,#e08a00 14%,var(--bg));stroke:#e08a00}
+.flowline{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 5;animation:fdash 1s linear infinite}
+@keyframes fdash{to{stroke-dashoffset:-18}}
+.pulse{fill:none;stroke:#1aa35c;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:fpulse 1.6s ease-out infinite}
+@keyframes fpulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.18,1.45);opacity:0}}
 </style>
 <section class="band more">
  <div class="wrap">
@@ -291,12 +302,44 @@ nav ul a{text-decoration:none;color:var(--mute);font-size:15px}nav ul a:hover{co
       <h3>Checkout fraud blocker</h3>
       <p>Real-time checks on each checkout that hold risky COD and prepaid orders for review before they ship.</p>
       <p class="res">Intercepted 90%+ of fraudulent orders, reviewing 50+ orders a week.</p>
+      <figure class="flowfig" aria-label="Flow: checkout orders pass a risk check, safe ones ship, risky ones are held for review">
+        <svg viewBox="0 0 320 130" aria-hidden="true">
+          <path id="fA" class="flowline" d="M80 65 H196 C212 65 210 26 226 26"/>
+          <path id="fB" class="flowline" d="M80 65 H196 C212 65 210 104 226 104"/>
+          <circle r="5" fill="#8a8a8a"><animateMotion dur="4s" begin="0s" repeatCount="indefinite"><mpath href="#fA"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#1aa35c" keyTimes="0;.7" calcMode="discrete" dur="4s" begin="0s" repeatCount="indefinite"/></circle>
+          <circle r="5" fill="#8a8a8a"><animateMotion dur="4s" begin="-1s" repeatCount="indefinite"><mpath href="#fA"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#1aa35c" keyTimes="0;.7" calcMode="discrete" dur="4s" begin="-1s" repeatCount="indefinite"/></circle>
+          <circle r="5" fill="#8a8a8a"><animateMotion dur="4s" begin="-2s" repeatCount="indefinite"><mpath href="#fA"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#1aa35c" keyTimes="0;.7" calcMode="discrete" dur="4s" begin="-2s" repeatCount="indefinite"/></circle>
+          <circle r="5" fill="#8a8a8a"><animateMotion dur="4s" begin="-3s" repeatCount="indefinite"><mpath href="#fB"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#e08a00" keyTimes="0;.7" calcMode="discrete" dur="4s" begin="-3s" repeatCount="indefinite"/></circle>
+          <rect class="node" x="4" y="47" width="76" height="36" rx="8"/><text x="42" y="69" text-anchor="middle">Checkout</text>
+          <rect class="pulse" x="116" y="47" width="80" height="36" rx="8"/>
+          <rect class="node" x="116" y="47" width="80" height="36" rx="8"/><text x="156" y="69" text-anchor="middle">Risk check</text>
+          <rect class="node ok" x="226" y="8" width="90" height="36" rx="8"/><text x="271" y="30" text-anchor="middle">Ship ✓</text>
+          <rect class="node warn" x="226" y="86" width="90" height="36" rx="8"/><text x="271" y="108" text-anchor="middle">Hold · review</text>
+        </svg>
+      </figure>
       <ul class="tags"><li>JavaScript</li><li>REST API</li><li>Python</li></ul>
     </article>
     <article>
       <h3>AI product data pipeline</h3>
       <p>A pipeline that writes SEO titles and meta descriptions with LLM prompts, then uploads listings with variants, stock quantities and image URLs through the store API.</p>
       <p class="res">100+ listings published, 60% less manual data entry.</p>
+      <figure class="flowfig" aria-label="Flow: CSV rows go to an LLM for SEO copy, then upload through the store API and go live">
+        <svg viewBox="0 0 320 100" aria-hidden="true">
+          <path id="pL" class="flowline" d="M56 40 H266"/>
+          <rect x="-5" y="-6" width="10" height="12" rx="2" fill="#8a8a8a"><animateMotion dur="3s" begin="0s" repeatCount="indefinite"><mpath href="#pL"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#1aa35c" keyTimes="0;.42" calcMode="discrete" dur="3s" begin="0s" repeatCount="indefinite"/></rect>
+          <rect x="-5" y="-6" width="10" height="12" rx="2" fill="#8a8a8a"><animateMotion dur="3s" begin="-1s" repeatCount="indefinite"><mpath href="#pL"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#1aa35c" keyTimes="0;.42" calcMode="discrete" dur="3s" begin="-1s" repeatCount="indefinite"/></rect>
+          <rect x="-5" y="-6" width="10" height="12" rx="2" fill="#8a8a8a"><animateMotion dur="3s" begin="-2s" repeatCount="indefinite"><mpath href="#pL"/></animateMotion><animate attributeName="fill" values="#8a8a8a;#1aa35c" keyTimes="0;.42" calcMode="discrete" dur="3s" begin="-2s" repeatCount="indefinite"/></rect>
+          <rect class="node" x="2" y="22" width="54" height="36" rx="8"/><text x="29" y="44" text-anchor="middle">CSV</text>
+          <rect class="pulse" x="90" y="22" width="54" height="36" rx="8"/>
+          <rect class="node" x="90" y="22" width="54" height="36" rx="8"/><text x="117" y="44" text-anchor="middle">LLM</text>
+          <rect class="node" x="178" y="22" width="54" height="36" rx="8"/><text x="205" y="44" text-anchor="middle">Store</text>
+          <rect class="node ok" x="266" y="22" width="54" height="36" rx="8"/><text x="293" y="44" text-anchor="middle">Live</text>
+          <text class="sm" x="29" y="78" text-anchor="middle">product rows</text>
+          <text class="sm" x="117" y="78" text-anchor="middle">SEO copy</text>
+          <text class="sm" x="205" y="78" text-anchor="middle">API upload</text>
+          <text class="sm" x="293" y="78" text-anchor="middle">100+ listings</text>
+        </svg>
+      </figure>
       <ul class="tags"><li>Python</li><li>OpenAI API</li><li>REST API</li><li>CSV</li></ul>
     </article>
   </div>
@@ -415,6 +458,24 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('c
   e.preventDefault();
   window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+a.href.slice(7),'_blank','noopener');
 }));
+</script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(reduce)document.querySelectorAll('.flowfig svg').forEach(v=>v.pauseAnimations&&v.pauseAnimations());
+const arcs=[...document.querySelectorAll('.scores .m svg')].map(v=>{const c=v.querySelector('circle[stroke="#1aa35c"]'),t=v.querySelector('text');return{c,t,len:parseFloat(c.getAttribute('stroke-dasharray')),val:+t.textContent};});
+if(!reduce&&'IntersectionObserver' in window){
+  const set=(a,p)=>{a.c.setAttribute('stroke-dasharray',(a.len*p).toFixed(1)+' 314.2');a.c.style.opacity=p>0?1:0;a.t.textContent=Math.round(a.val*p);};
+  arcs.forEach(a=>set(a,0));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io.unobserve(e.target);
+    const list=arcs.filter(a=>e.target.contains(a.c)),t0=performance.now(),D=1400;
+    const step=n=>{let done=true;list.forEach((a,i)=>{const k=Math.max(0,Math.min(1,(n-t0-i*120)/D));if(k<1)done=false;set(a,1-Math.pow(1-k,3));});if(!done)requestAnimationFrame(step);};
+    requestAnimationFrame(step);
+  }),{threshold:.35});
+  document.querySelectorAll('.scores').forEach(v=>io.observe(v));
+}
+}
 </script>
 </body>
 </html>
