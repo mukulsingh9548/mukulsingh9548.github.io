@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mukul Singh</title>
+<meta name="claude:search" content="A minimal personal portfolio for a web developer who builds Shopify stores and full-stack commerce systems. Visitors read a case study, try a live delivery-routing demo, scan experience and skills, and find contact links. Black and white with one mint colour field, in the style of a clean engineering portfolio or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm, exact, shown to hiring engineers
+   IDEA an engineering design doc: claim, system, proof
+   PICTURE live dark-store routing demo from the IBB platform, in a mint field
+   COLOUR white / black, one mint field; night black with mint ink
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: name left, mint demo right; phone: name, demo, links */
+:root{--g:max(16px,5vw,calc((100vw - 1240px) / 2));color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--mint:light-dark(#b8f5d0,#0f2a1f);--mink:light-dark(#0a0a0a,#b8f5d0);--soft:light-dark(#f5f5f5,#141414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:none;margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:var(--g)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.85}.btn:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--g);flex-wrap:wrap}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px}nav ul a:hover{color:var(--ink)}
+@media(max-width:600px){nav ul{gap:16px}}
+@media(max-width:480px){nav .opt{display:none}}
+</style>
+<nav><div class="wrap"><b>Mukul Singh</b><ul><li><a href="#work">Work</a></li><li class="opt"><a href="#beautygang">Live stores</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-bottom:1px solid var(--line)}
+.hero .intro{padding:clamp(40px,6vw,88px) clamp(24px,4vw,56px) clamp(40px,6vw,88px) var(--g);display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+.hero p{font-size:17px;color:var(--mute);max-width:34em;margin:0}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.avail{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#1aa35c}
+.demo{background:var(--mint);color:var(--mink);padding:clamp(24px,4vw,56px) var(--g) clamp(24px,4vw,56px) clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:16px}
+.demo h2{font-size:22px}
+.demo .sub{font-size:14px;margin:0;opacity:.8}
+.fig{position:relative;min-height:300px;flex:1;border-radius:14px;background:var(--bg);border:1px solid color-mix(in srgb,var(--mink) 18%,transparent);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Inter,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.readout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:end}
+.readout .eta{font:700 clamp(44px,5vw,64px)/1 "Space Grotesk",sans-serif;grid-row:span 2;white-space:nowrap}
+.readout .from{font-weight:600}
+.readout .calc{font-size:13px;opacity:.8}
+.note{font-size:13px;opacity:.75;margin:0}
+.pin{cursor:pointer}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .intro,.demo{padding-inline:var(--g)}}
+@media(max-width:480px){.readout{grid-template-columns:minmax(0,1fr)}.readout .eta{grid-row:auto}.fig{min-height:260px}}
+</style>
+<header class="hero">
+  <div class="intro">
+    <div class="avail"><i></i>Open to full-time roles · New Delhi, India</div>
+    <h1>I build fast storefronts and the systems behind them.</h1>
+    <p>Web developer working across Shopify and full-stack TypeScript. I ship stores that score 100 on mobile PageSpeed, and I'm building a quick-commerce platform with multi-warehouse routing, a theme builder and 1,400+ automated tests.</p>
+    <div class="ctas">
+      <a class="btn solid" href="#work">See the work</a>
+      <a class="btn" href="mailto:mukulsinghmtr22@gmail.com">Email</a>
+      <a class="btn" href="https://github.com/mukulsingh9548" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mukul-singh-38b260259" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="demo" aria-label="Delivery routing demo">
+    <div>
+      <h2>Try it: nearest dark-store routing</h2>
+      <p class="sub">Tap a customer. The order goes to the closest store and the delivery time is worked out from distance, the way it runs in IBB.</p>
+    </div>
+    <div class="fig"><svg id="map" role="img" aria-label="Map of two stores and four customers"></svg></div>
+    <div class="readout" aria-live="polite">
+      <div class="eta" id="eta">–</div>
+      <div class="from" id="from">Pick a customer</div>
+      <div class="calc" id="calc"></div>
+    </div>
+    <p class="note">Sample map and numbers for the demo. The formula is the one used in production code.</p>
+  </div>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding-inline:var(--g)}
+.stats div{padding:28px 24px;border-right:1px solid var(--line)}
+.stats div:first-child{padding-left:0}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(32px,3.4vw,44px)/1 "Space Grotesk",sans-serif;margin-bottom:8px}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2n){border-right:0}.stats div:nth-child(2n+1){padding-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:380px){.stats div{padding:20px 12px}.stats div:nth-child(2n+1){padding-left:0}.stats b{font-size:28px}}
+</style>
+<section class="stats wrap" aria-label="Results">
+  <div><b>1,400+</b><span>automated tests on the IBB platform</span></div>
+  <div><b>100</b><span>mobile PageSpeed score on beautygang.com</span></div>
+  <div><b>+30%</b><span>organic search impressions on paaie.com</span></div>
+  <div><b>250+</b><span>product listings built and managed</span></div>
+</section>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,5vw,80px)}
+.case aside{display:flex;flex-direction:column;gap:20px}
+.case h2{font-size:clamp(32px,3.6vw,46px)}
+.meta{display:grid;gap:14px;font-size:15px;margin:0}
+.meta dt{color:var(--mute);font-size:14px}.meta dd{margin:2px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.body p{margin:0 0 20px;font-size:17px;max-width:42em}
+.body h3{font-size:22px;margin:36px 0 16px}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dec div{background:var(--bg);padding:22px}
+.dec b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:6px}
+.dec p{font-size:15px!important;color:var(--mute);margin:0!important}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work">
+ <div class="wrap case">
+  <aside>
+    <p class="avail" style="margin:0">Case study</p>
+    <h2>IBB: a quick-commerce platform, built end to end</h2>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Sole developer: design, backend, frontend, deployment</dd></div>
+      <div><dt>Status</dt><dd>Pre-launch, catalog-first release on a DigitalOcean VPS</dd></div>
+      <div><dt>Stack</dt><dd><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>Jest</li><li>Vitest</li></ul></dd></div>
+    </dl>
+  </aside>
+  <div class="body">
+    <p><strong>The problem.</strong> A beauty retailer wanted Blinkit-style fast delivery from its own dark stores, without losing what Shopify gives a merchant: editing the storefront from an admin panel, with no developer in the loop.</p>
+    <p><strong>What I built.</strong> A separate Next.js storefront and TypeScript API on one domain. Orders are routed to the nearest warehouse, stock is tracked per warehouse, and admins arrange page sections in a theme editor, then duplicate, preview and publish themes the way Shopify does.</p>
+    <h3>Engineering decisions</h3>
+    <div class="dec">
+      <div><b>Nearest-store routing</b><p>A shared warehouse resolver with a geocoding fallback picks the store. Delivery time comes from distance, packing time and a buffer, not a fixed promise.</p></div>
+      <div><b>Versioned themes</b><p>Every publish stores a snapshot, so a bad change can be rolled back. Previews use signed short-lived tokens.</p></div>
+      <div><b>Safe concurrent editing</b><p>Several admins edit at once. Conflicting saves return 409 instead of overwriting, and every change lands in an audit log.</p></div>
+      <div><b>Cache that stays correct</b><p>Live templates are served from Redis and the cache is cleared on every write, so storefront pages stay fast without going stale.</p></div>
+      <div><b>Order and shipping flow</b><p>An atomic status chain covers packing, shipping and delivery. Courier webhooks are gated so they can't skip states.</p></div>
+      <div><b>Tests before features</b><p>1,400+ backend tests plus frontend tests run on every change, with typecheck and lint kept clean.</p></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.live{border-top:1px solid var(--line)}
+.live .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.live h2{font-size:clamp(32px,3.6vw,46px);margin:8px 0 16px}
+.live .lead{font-size:17px;color:var(--mute);margin:0 0 24px;max-width:36em}
+.did{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.did li{padding-left:22px;position:relative;font-size:16px}
+.did li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#1aa35c}
+.live .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft)}
+.bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px;font-size:13px;color:var(--mute);padding:4px 12px;border-radius:999px;background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(20px,3vw,36px)}
+.g{background:var(--bg);border-radius:12px;padding:20px 12px;text-align:center;border:1px solid var(--line)}
+.g svg{width:min(120px,100%);height:auto;display:block;margin:0 auto 10px}
+.g b{display:block;font-size:15px}.g small{color:var(--mute);font-size:13px}
+.flow{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 16px;display:grid;align-content:center}
+.flow div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.flow div:last-child{border-bottom:0}
+.flow dt{color:var(--mute)}.flow dd{margin:0;font-weight:500}
+@media(max-width:520px){.gauges{grid-template-columns:minmax(0,1fr)}}
+.gauges.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.g3 .g{padding:16px 8px}.g3 .g svg{width:min(96px,100%)}
+.cwv{display:flex;align-items:center;gap:8px;margin:0 clamp(20px,3vw,36px) 16px;font-size:14px}
+.cwv i{width:8px;height:8px;border-radius:50%;background:#1aa35c;flex:none}
+.fl2{margin:0 clamp(20px,3vw,36px) 16px}
+@media(max-width:380px){.gauges.g3{grid-template-columns:minmax(0,1fr)}}
+.scores{padding:clamp(16px,2.5vw,28px) clamp(16px,3vw,36px) 8px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.dl{display:flex;align-items:center;gap:8px;font-size:15px}
+.dev{width:22px;height:22px;flex:none}
+.ms{display:grid;gap:8px}.ms.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.ms.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.m{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.m svg{width:min(64px,100%);height:auto}
+.m span{font-size:13px;color:var(--mute);line-height:1.3}
+.cap{margin:0 clamp(16px,3vw,36px) 14px;font-size:13px;color:var(--mute)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.stack2{padding:0 clamp(20px,3vw,36px) clamp(20px,3vw,36px)}
+.live.alt .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+@media(max-width:860px){.live .wrap,.live.alt .wrap{grid-template-columns:minmax(0,1fr)}.live.alt .shot{order:2}}
+</style>
+<section class="band live" id="beautygang">
+ <div class="wrap">
+  <div>
+    <p class="avail" style="margin:0"><i></i>Live in production</p>
+    <h2>Beauty Gang: a D2C beauty store on Shopify</h2>
+    <p class="lead">The brand's online store at beautygang.com. I handle its theme code, site speed, payment and shipping setup, and customer notifications, fixing speed in Liquid code instead of adding apps.</p>
+    <ul class="did">
+      <li>Theme setup, product catalogue and checkout with Razorpay payments and Shiprocket shipping</li>
+      <li>Online Store 2.0 custom sections, metafields and reusable blocks, so the team edits pages without code</li>
+      <li>Mobile speed work in theme.liquid: lazy loading, lighter banners, responsive slideshow, minified code</li>
+      <li>Technical SEO for mobile and desktop: page speed, meta content and crawlable product pages</li>
+      <li>WhatsApp order, shipping and delivery updates through the MSG91 Business API</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn solid" href="https://beautygang.com" target="_blank" rel="noopener">Visit beautygang.com</a>
+    </div>
+  </div>
+  <div class="shot" aria-label="PageSpeed results">
+    <div class="bar"><i></i><i></i><i></i><span>beautygang.com</span></div>
+    <div class="scores"><div class="row"><div class="dl"><svg class="dev" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="11" y1="18" x2="13" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Mobile</b></div><div class="ms c3"><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">100</text></svg><span>Performance</span></div><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">96</text></svg><span>Best Practices</span></div><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="289.1 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">92</text></svg><span>SEO</span></div></div></div><div class="row"><div class="dl"><svg class="dev" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" stroke-width="1.8"/></svg><b>Desktop</b></div><div class="ms c3"><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="304.8 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">97</text></svg><span>Performance</span></div><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">100</text></svg><span>Best Practices</span></div><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="289.1 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">92</text></svg><span>SEO</span></div></div></div></div>
+    <p class="cwv"><i></i>Core Web Vitals passed for real users on mobile: LCP 1.6 s, CLS 0</p>
+    <p class="cap">Google PageSpeed Insights, tested 9 Dec 2026</p>
+    <dl class="flow fl2">
+        <div><dt>Payments</dt><dd>Razorpay</dd></div>
+        <div><dt>Shipping</dt><dd>Shiprocket</dd></div>
+        <div><dt>Order alerts</dt><dd>WhatsApp via MSG91</dd></div>
+        <div><dt>Theme</dt><dd>Online Store 2.0</dd></div>
+    </dl>
+    <div class="stack2"><ul class="tags"><li>Shopify</li><li>Liquid</li><li>JavaScript</li><li>Razorpay</li><li>Shiprocket</li><li>MSG91</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band live alt" id="paaie">
+ <div class="wrap">
+  <div class="shot" aria-label="Lighthouse results for paaie.com">
+    <div class="bar"><i></i><i></i><i></i><span>paaie.com</span></div>
+    <div class="scores"><div class="row"><div class="dl"><svg class="dev" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="11" y1="18" x2="13" y2="18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><b>Mobile</b></div><div class="ms c2"><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="289.1 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">92</text></svg><span>SEO</span></div><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="289.1 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">92</text></svg><span>Best Practices</span></div></div></div><div class="row"><div class="dl"><svg class="dev" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="16" x2="12" y2="20" stroke="currentColor" stroke-width="1.8"/></svg><b>Desktop</b></div><div class="ms c2"><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="289.1 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">92</text></svg><span>SEO</span></div><div class="m"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1aa35c" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6 314.2" transform="rotate(-90 60 60)"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="36" font-weight="700" fill="currentColor">96</text></svg><span>Best Practices</span></div></div></div></div>
+    <p class="cap">Google PageSpeed Insights, tested 9 Dec 2026</p>
+    <div class="stack2"><ul class="tags"><li>Shopify</li><li>Liquid</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Search Console</li></ul></div>
+  </div>
+  <div>
+    <p class="avail" style="margin:0"><i></i>Live in production · YPM Retail</p>
+    <h2>Paaie: Indian ethnic wear for a global audience</h2>
+    <p class="lead">An international store for lehengas, blouses and festive wear, priced in US dollars. As a Shopify developer intern I worked on its front end, catalogue and search visibility.</p>
+    <ul class="did">
+      <li>Built responsive front-end components in HTML, CSS and JavaScript, cutting page load time by 18%</li>
+      <li>Structured and published 250+ products across 15+ collections for cleaner navigation and discovery</li>
+      <li>Ran SEO keyword research and rewrote titles, meta descriptions and content on priority pages</li>
+      <li>Lifted organic search impressions by 30%, tracked in Google Search Console</li>
+    </ul>
+    <div class="ctas"><a class="btn solid" href="https://www.paaie.com" target="_blank" rel="noopener">Visit paaie.com</a></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.more{border-top:1px solid var(--line)}
+.more h2{font-size:clamp(28px,3vw,38px);margin-bottom:32px}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proj article{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.ptag{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--mute)}
+.ptag i{width:8px;height:8px;border-radius:50%;background:#1aa35c;flex:none}
+.prod{border-color:color-mix(in srgb,#1aa35c 45%,var(--line))!important}
+.trust{margin:4px 0 0;border:1px solid var(--line);border-radius:10px;padding:2px 14px}
+.trust div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.trust div:last-child{border-bottom:0}
+.trust dt{color:var(--mute)}.trust dd{margin:0;font-weight:500;color:#13804a}
+.trust div:first-child dd{color:var(--ink)}
+.proj h3{font-size:21px}
+.proj p{margin:0;color:var(--mute);font-size:15px}
+.proj .res{color:var(--ink);font-weight:500}
+.proj .tags{margin-top:auto;padding-top:8px}
+@media(max-width:1000px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band more">
+ <div class="wrap">
+  <h2>More work</h2>
+  <div class="proj">
+    <article class="prod">
+      <p class="ptag"><i></i>In production at a client</p>
+      <h3>GST invoice system for a TVS two-wheeler dealership</h3>
+      <p>Type a part number and the description, HSN code, rate and tax fill in from a 1,800+ part Excel catalogue. It splits CGST and SGST, separates parts and labour, rounds off and writes the amount in words.</p>
+      <p class="res">Print-ready A4 PDFs in one click, matching the dealer's existing format.</p>
+      <dl class="trust">
+        <div><dt>Client</dt><dd>Two-wheeler dealership</dd></div>
+        <div><dt>Status</dt><dd>In daily billing use</dd></div>
+        <div><dt>Issues so far</dt><dd>None reported</dd></div>
+      </dl>
+      <ul class="tags"><li>Node.js</li><li>Express</li><li>Puppeteer</li><li>SheetJS</li></ul>
+    </article>
+    <article>
+      <h3>Checkout fraud blocker</h3>
+      <p>Real-time checks on each checkout that hold risky COD and prepaid orders for review before they ship.</p>
+      <p class="res">Intercepted 90%+ of fraudulent orders, reviewing 50+ orders a week.</p>
+      <ul class="tags"><li>JavaScript</li><li>REST API</li><li>Python</li></ul>
+    </article>
+    <article>
+      <h3>AI product data pipeline</h3>
+      <p>A pipeline that writes SEO titles and meta descriptions with LLM prompts, then uploads listings with variants, stock quantities and image URLs through the store API.</p>
+      <p class="res">100+ listings published, 60% less manual data entry.</p>
+      <ul class="tags"><li>Python</li><li>OpenAI API</li><li>REST API</li><li>CSV</li></ul>
+    </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);border-top:1px solid var(--line)}
+.two h2{font-size:clamp(28px,3vw,38px);margin-bottom:28px}
+.job{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.job time{color:var(--mute);font-size:14px;white-space:nowrap}
+.job h3{font-size:19px;margin-bottom:4px}
+.job p{margin:0;color:var(--mute);font-size:15px}
+.sk{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.sk span{color:var(--mute)}
+.how{margin-top:24px;padding:20px;background:var(--soft);border-radius:14px;font-size:15px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.job,.sk{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band two wrap">
+  <div id="experience">
+    <h2>Experience</h2>
+    <div class="job"><time>Mar 2026 – now</time><div><h3>Web Developer, Beauty Gang</h3><p>New Delhi. Built Shopify stores end to end: themes, catalogue, Razorpay payments and shipping. Took beautygang.com to a 100 mobile PageSpeed score and automated order and delivery updates on WhatsApp through MSG91.</p></div></div>
+    <div class="job"><time>Jul 2025 – Feb 2026</time><div><h3>Shopify Developer Intern, YPM Retail</h3><p>Gurugram. Worked on paaie.com: responsive UI components that cut page load time by 18%, 250+ products across 15+ collections, and SEO that lifted organic impressions by 30%.</p></div></div>
+    <div class="job"><time>Aug 2020 – Jul 2024</time><div><h3>B.Tech, Computer Science</h3><p>Dr. A.P.J. Abdul Kalam Technical University, Mathura.</p></div></div>
+  </div>
+  <div id="skills">
+    <h2>Skills</h2>
+    <div class="sk"><span>Languages</span><div>TypeScript, JavaScript, Python, SQL, Liquid, HTML, CSS</div></div>
+    <div class="sk"><span>Frontend</span><div>Next.js, React, responsive and accessible UI</div></div>
+    <div class="sk"><span>Backend</span><div>Node.js, Express, REST APIs, Prisma, PostgreSQL, Redis</div></div>
+    <div class="sk"><span>Testing</span><div>Jest, Vitest, typecheck and lint in every change</div></div>
+    <div class="sk"><span>SEO</span><div>Technical and on-page SEO, keyword research, Core Web Vitals, Search Console, Google Analytics</div></div>
+    <div class="sk"><span>Commerce</span><div>Shopify themes, Razorpay, Shiprocket, GST invoicing</div></div>
+    <div class="sk"><span>Tools</span><div>Git, GitHub, Puppeteer, OpenAI API, DigitalOcean</div></div>
+    <p class="how">I use AI tools to move faster, and I read, test and own every line that ships.</p>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact h2{font-size:clamp(36px,4.4vw,56px)}
+.contact p{margin:16px 0 0;opacity:.75;max-width:32em}
+.contact .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.solid{background:var(--mint);color:light-dark(#0a0a0a,#b8f5d0);border-color:var(--mint)}
+footer{padding:20px var(--g);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.contact .ctas{justify-content:flex-start}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something fast.</h2>
+      <p>Looking for full-stack or Shopify developer roles. Write to me at <a href="mailto:mukulsinghmtr22@gmail.com">mukulsinghmtr22@gmail.com</a>.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn solid" href="mailto:mukulsinghmtr22@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/mukul-singh-38b260259" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/mukulsingh9548" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Mukul Singh · Web Developer</span><span>New Delhi, India</span></div></footer>
+
+<script>
+{
+const s=document.getElementById('map');
+const stores=[{id:'A',name:'Store A',x:.24,y:.32,ppm:8},{id:'B',name:'Store B',x:.72,y:.68,ppm:8}];
+const cust=[{id:1,x:.14,y:.62},{id:2,x:.46,y:.22},{id:3,x:.88,y:.40},{id:4,x:.56,y:.86}];
+const KM=18,MPK=4,BUF=5;
+let pick=2;
+const route=c=>{
+  let best=null;
+  for(const st of stores){
+    const km=Math.hypot(c.x-st.x,(c.y-st.y)*.75)*KM;
+    if(!best||km<best.km)best={st,km};
+  }
+  const raw=best.st.ppm+best.km*1.4*MPK+BUF;
+  best.min=Math.max(10,Math.ceil(raw/5)*5);
+  return best;
+};
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const P=24,X=v=>P+v*(W-2*P),Y=v=>P+v*(H-2*P);
+  const c=cust.find(k=>k.id===pick),r=route(c);
+  let g='';
+  for(let i=1;i<6;i++){g+=`<line x1="${X(i/6)}" y1="${P}" x2="${X(i/6)}" y2="${H-P}" stroke="var(--line)"/>`;}
+  for(let i=1;i<4;i++){g+=`<line x1="${P}" y1="${Y(i/4)}" x2="${W-P}" y2="${Y(i/4)}" stroke="var(--line)"/>`;}
+  for(const st of stores){g+=`<circle cx="${X(st.x)}" cy="${Y(st.y)}" r="${W<520?52:78}" fill="var(--mint)" opacity=".55"/>`;}
+  g+=`<path d="M${X(r.st.x)},${Y(r.st.y)} L${X(c.x)},${Y(r.st.y)} L${X(c.x)},${Y(c.y)}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="1s" repeatCount="indefinite"/></path>`;
+  for(const st of stores){
+    const on=st===r.st;
+    g+=`<rect x="${X(st.x)-14}" y="${Y(st.y)-14}" width="28" height="28" rx="6" fill="${on?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>`;
+    g+=`<text x="${X(st.x)}" y="${Y(st.y)+32}" text-anchor="middle" fill="var(--ink)" font-weight="600">${st.name}</text>`;
+  }
+  for(const k of cust){
+    const on=k.id===pick;
+    g+=`<g class="pin" data-id="${k.id}" tabindex="0" role="button" aria-label="Customer ${k.id}"><circle cx="${X(k.x)}" cy="${Y(k.y)}" r="22" fill="transparent"/><circle cx="${X(k.x)}" cy="${Y(k.y)}" r="${on?10:8}" fill="${on?'#1aa35c':'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/></g>`;
+  }
+  s.innerHTML=g;
+  document.getElementById('eta').textContent=r.min+' min';
+  document.getElementById('from').textContent='From '+r.st.name+' · '+r.km.toFixed(1)+' km';
+  document.getElementById('calc').textContent=`${r.st.ppm} min packing + ${r.km.toFixed(1)} km × 1.4 road factor × ${MPK} min/km + ${BUF} min buffer, rounded up to 5`;
+};
+const choose=e=>{const p=e.target.closest('.pin');if(p){pick=+p.dataset.id;draw();}};
+s.addEventListener('click',choose);
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(e);}});
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
